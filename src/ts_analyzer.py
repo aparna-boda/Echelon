@@ -168,6 +168,21 @@ def _extract_function_name(node, code_bytes: bytes, config: dict) -> str | None:
         if child.type in ("identifier", "property_identifier"):
             return _get_node_text(child, code_bytes)
 
+    # C/C++: the name is nested inside the declarator chain, e.g.
+    # function_definition -> pointer_declarator -> function_declarator -> identifier
+    if node.type == "function_definition":
+        declarator = node.child_by_field_name("declarator")
+        while declarator is not None and declarator.type != "function_declarator":
+            inner = declarator.child_by_field_name("declarator")
+            if inner is None:
+                # reference_declarator (int& f()) has no 'declarator' field
+                inner = next((c for c in declarator.named_children if c.type.endswith("declarator")), None)
+            declarator = inner
+        if declarator is not None:
+            name_node = declarator.child_by_field_name("declarator")
+            if name_node is not None:
+                return _get_node_text(name_node, code_bytes)
+
     # Arrow functions: check if parent is a variable_declarator
     if node.type == "arrow_function" and node.parent and node.parent.type == "variable_declarator":
         for child in node.parent.children:

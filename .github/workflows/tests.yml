@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.11", "3.12"]
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
 
@@ -25,4 +25,4 @@ jobs:
           pip install -r requirements.txt pytest
 
       - name: Run tests
-        run: python -m pytest -q tests
+        run: python -W error::DeprecationWarning -m pytest -q tests

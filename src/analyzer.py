@@ -80,7 +80,8 @@ def analyze_python_code(code: str) -> dict:
             result["functions"].append(node.name)
             # Check for docstrings
             if (node.body and isinstance(node.body[0], ast.Expr)
-                    and isinstance(node.body[0].value, (ast.Str, ast.Constant))):
+                    and isinstance(node.body[0].value, ast.Constant)
+                    and isinstance(node.body[0].value.value, str)):
                 result["has_docstrings"] = True
             # Check for type hints
             if node.returns or any(arg.annotation for arg in node.args.args):

@@ -264,7 +264,7 @@ pip install -r requirements.txt pytest
 python -m pytest -q tests
 ```
 
-The suite covers static analysis across languages, weighted scoring and verdict bands, plagiarism detection, and LLM-response parsing. It runs offline — no API keys needed — and on every push via GitHub Actions.
+The suite covers static analysis across languages, weighted scoring and verdict bands, plagiarism detection, and LLM-response parsing. It runs offline — no API keys needed — and on every push via GitHub Actions across Python 3.11–3.13, failing on deprecation warnings so future Python upgrades are caught early.
 
 ---
 

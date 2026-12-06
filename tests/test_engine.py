@@ -31,6 +31,14 @@ class TestPythonAnalysis:
         assert result["has_docstrings"] is True
         assert result["functions"] or result["classes"]
 
+    def test_string_docstring_is_detected(self):
+        code = 'def f():\n    """Explain f."""\n    return 1\n'
+        assert analyze_python_code(code)["has_docstrings"] is True
+
+    def test_non_string_first_statement_is_not_a_docstring(self):
+        code = "def f():\n    42\n    return 1\n"
+        assert analyze_python_code(code)["has_docstrings"] is False
+
     def test_syntax_error_is_reported_not_raised(self):
         result = analyze_python_code("def broken(:\n    pass")
         assert result["is_valid_syntax"] is False
@@ -64,10 +72,36 @@ def test_cpp_is_parsed():
     assert "LinkedList" in result["classes"]
 
 
-@pytest.mark.xfail(reason="Known bug: C/C++ function names are not extracted (declarator nesting)", strict=True)
+CPP_SHAPES = """
+int add(int a, int b) { return a + b; }
+int* make() { return nullptr; }
+int& ref() { static int x; return x; }
+class Box {
+  public:
+    Box() {}
+    ~Box() {}
+    bool* find(int x) const { return nullptr; }
+};
+void Box::outside() {}
+"""
+
+
 def test_cpp_function_names_are_extracted():
-    result = analyze_code_treesitter("int add(int a, int b) { return a + b; }", "C++")
-    assert "add" in result["functions"]
+    functions = analyze_code_treesitter(CPP_SHAPES, "C++")["functions"]
+    for expected in ["add", "make", "ref", "Box", "~Box", "find", "Box::outside"]:
+        assert expected in functions
+
+
+def test_cpp_sample_methods_are_found():
+    functions = analyze_code_treesitter(read("cpp_linked_list.cpp"), "C++")["functions"]
+    assert "insertHead" in functions
+    assert "deleteValue" in functions
+
+
+def test_c_function_names_are_extracted():
+    code = "#include <stdio.h>\nstatic int square(int n) { return n * n; }\nint main(void) { return square(2); }"
+    functions = analyze_code_treesitter(code, "C")["functions"]
+    assert functions == ["square", "main"]
 
 
 def test_unsupported_language_degrades_gracefully():

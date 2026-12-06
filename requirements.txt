@@ -6,4 +6,4 @@ plotly
 requests
 pandas
 reportlab
-tree-sitter-language-pack
+tree-sitter-language-pack<1  # 2.x removed get_parser(); 1.x downloads grammars at runtime

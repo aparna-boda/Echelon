@@ -5,7 +5,8 @@
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.31+-FF4B4B.svg)](https://streamlit.io)
-[![Built for Hackathon](https://img.shields.io/badge/Built%20for-UnsaidTalks%20Hackathon%202026-orange)](https://github.com)
+![Built for Hackathon](https://img.shields.io/badge/Built%20for-UnsaidTalks%20Hackathon%202026-orange)
+[![tests](https://github.com/aparna-boda/Echelon/actions/workflows/tests.yml/badge.svg)](https://github.com/aparna-boda/Echelon/actions/workflows/tests.yml)
 [![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Try_Now-FF4B4B?style=for-the-badge)](https://echelon-4kmebwinbetejlophhhckd.streamlit.app/)
 
 **AI-powered code evaluation that scores submissions the way senior engineers do — beyond test cases, across 6 dimensions of engineering quality.**
@@ -22,7 +23,7 @@
 
 ### **[🚀 Try Echelon Now - No Installation Required](https://echelon-4kmebwinbetejlophhhckd.streamlit.app/)**
 
-Experience Echelon instantly in your browser! Evaluate code in 10+ languages with AI-powered analysis.
+Experience Echelon instantly in your browser! Evaluate code in 9 languages with AI-powered analysis.
 
 ---
 
@@ -43,7 +44,7 @@ Traditional code evaluation:
 Echelon provides:
 - ⚡ **Automated evaluation** in ~5 seconds
 - 🎯 **6-dimension scoring** (Correctness, Efficiency, Readability, Modularity, Best Practices)
-- 🌐 **Multi-language support** (10+ languages)
+- 🌐 **Multi-language support** (9 languages)
 - 🤖 **Dual LLM architecture** (Groq + Gemini fallback)
 - 📊 **Professional reports** (PDF, CSV, JSON)
 - 🔍 **Plagiarism detection** (3-layer analysis)
@@ -65,7 +66,7 @@ Echelon provides:
 
 ### 🌐 Supported Languages
 
-Python • JavaScript • TypeScript • Java • C • C++ • Go • Ruby • Rust • And more via Tree-sitter
+Python • JavaScript • TypeScript • Java • C • C++ • Go • Ruby • Rust
 
 ### 📥 Input Methods
 
@@ -140,11 +141,7 @@ Open browser at `http://localhost:8501`
 
 Watch Echelon in action:
 
-<div align="center">
-
-https://github.com/aparna-boda/Echelon/assets/demo-video.webm
-
-</div>
+**[▶️ Watch the demo video](demo-video.webm)** (opens in GitHub's video player)
 
 *Full demo showing code evaluation, 6-dimension analysis, and report generation*
 
@@ -196,7 +193,7 @@ The comprehensive documentation includes:
 
 ## 🏆 Key Achievements
 
-- ✅ **Multi-Language Support**: 10+ languages with Tree-sitter
+- ✅ **Multi-Language Support**: Python via AST, 8 more languages via Tree-sitter
 - ✅ **Hybrid Intelligence**: Static analysis + LLM evaluation
 - ✅ **Production-Ready**: Dual LLM fallback, error handling
 - ✅ **Rich Visualizations**: Radar charts, progress bars
@@ -251,11 +248,23 @@ Echelon/
 │   ├── scoring.py            # Score computation
 │   ├── plagiarism.py         # Similarity detection
 │   └── report_generator.py   # PDF generation
+├── tests/                    # Automated test suite (pytest, runs in CI)
 ├── test_samples/             # Sample code for testing
 ├── requirements.txt          # Dependencies
 ├── DOCUMENTATION.md          # Complete documentation
 └── LICENSE                   # MIT License
 ```
+
+---
+
+## 🧪 Tests
+
+```bash
+pip install -r requirements.txt pytest
+python -m pytest -q tests
+```
+
+The suite covers static analysis across languages, weighted scoring and verdict bands, plagiarism detection, and LLM-response parsing. It runs offline — no API keys needed — and on every push via GitHub Actions.
 
 ---
 
